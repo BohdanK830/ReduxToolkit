@@ -4,6 +4,7 @@ import { Header } from "./components/Header";
 import { TaskForm } from "./components/TaskForm";
 import { TaskStats } from "./components/TaskStats";
 import { TodoList } from "./components/TodoList";
+import { Counter } from "./components/Counter";
 import type { Task, Priority, FilterStatus } from "./types";
 
 const STORAGE_KEY = "tasks_pv511";
@@ -117,6 +118,7 @@ export function App() {
         onToggleTask={handleToggleTask}
         onDeleteTask={handleDeleteTask}
       />
+      <Counter />
     </main>
   );
 }
