@@ -2,7 +2,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Header } from "./components/Header";
 import { TaskForm } from "./components/TaskForm";
-import { Counter } from "./components/Counter";
+import { TaskStats } from "./components/TaskStats";
 import { TodoList } from "./components/TodoList";
 import type { Task, Priority, FilterStatus } from "./types";
 
@@ -105,7 +105,7 @@ export function App() {
     <main className="app-container">
       <Header />
       <TaskForm onAddTask={handleAddTask} />
-      <Counter
+      <TaskStats
         total={total}
         completed={completed}
         currentFilter={filter}

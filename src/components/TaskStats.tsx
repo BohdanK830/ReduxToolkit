@@ -1,19 +1,19 @@
-// src/components/Counter.tsx
+// src/components/TaskStats.tsx
 import type { FilterStatus } from "../types";
 
-interface CounterProps {
+interface TaskStatsProps {
   total: number;
   completed: number;
   currentFilter: FilterStatus;
   onFilterChange: (filter: FilterStatus) => void;
 }
 
-export function Counter({
+export function TaskStats({
   total,
   completed,
   currentFilter,
   onFilterChange,
-}: CounterProps) {
+}: TaskStatsProps) {
   const active = Math.max(0, total - completed);
   const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
 
