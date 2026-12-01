@@ -224,6 +224,9 @@ body {
 }
 
 .counter__card {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
   background: #f8fafc;
   border-radius: 12px;
   padding: 12px 14px;
@@ -232,12 +235,23 @@ body {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-light);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .counter__card:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.counter__card:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.counter__card--selected {
+  border: 2px solid var(--primary-color);
+  background: #eff6ff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.14);
 }
 
 .counter__label {

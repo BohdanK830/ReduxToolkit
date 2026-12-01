@@ -1,20 +1,49 @@
 // src/components/TodoList.tsx
-import type { Task } from "../types";
+import type { FilterStatus, Task } from "../types";
 import { TodoItem } from "./TodoItem";
 
 interface TodoListProps {
   tasks: Task[];
+  currentFilter: FilterStatus;
+  onToggleTask: (id: number | string) => void;
+  onDeleteTask: (id: number | string) => void;
 }
 
-export function TodoList({ tasks }: TodoListProps) {
+const EMPTY_MESSAGES: Record<
+  FilterStatus,
+  { icon: string; title: string; subtitle: string }
+> = {
+  all: {
+    icon: "✨",
+    title: "Список завдань порожній",
+    subtitle: "Додайте нове завдання вище, щоб розпочати свій продуктивний день!",
+  },
+  active: {
+    icon: "🎉",
+    title: "Немає активних завдань",
+    subtitle: "Усі завдання виконано або додайте нове завдання у формі вище.",
+  },
+  completed: {
+    icon: "📝",
+    title: "Ще немає виконаних завдань",
+    subtitle: "Позначте завдання виконаним, і воно з'явиться у цьому фільтрі.",
+  },
+};
+
+export function TodoList({
+  tasks,
+  currentFilter,
+  onToggleTask,
+  onDeleteTask,
+}: TodoListProps) {
   if (tasks.length === 0) {
+    const emptyState = EMPTY_MESSAGES[currentFilter];
+
     return (
       <div className="todo-list-empty">
-        <div className="todo-list-empty__icon">✨</div>
-        <h3 className="todo-list-empty__title">Список завдань порожній</h3>
-        <p className="todo-list-empty__subtitle">
-          Додайте нове завдання вище, щоб розпочати свій продуктивний день!
-        </p>
+        <div className="todo-list-empty__icon">{emptyState.icon}</div>
+        <h3 className="todo-list-empty__title">{emptyState.title}</h3>
+        <p className="todo-list-empty__subtitle">{emptyState.subtitle}</p>
       </div>
     );
   }
@@ -22,9 +51,13 @@ export function TodoList({ tasks }: TodoListProps) {
   return (
     <ul className="todo-list">
       {tasks.map((task) => (
-        <TodoItem key={task.id} task={task} />
+        <TodoItem
+          key={task.id}
+          task={task}
+          onToggleTask={onToggleTask}
+          onDeleteTask={onDeleteTask}
+        />
       ))}
     </ul>
   );
 }
-

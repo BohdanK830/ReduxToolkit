@@ -3,6 +3,8 @@ import type { Task, Priority } from "../types";
 
 interface TodoItemProps {
   task: Task;
+  onToggleTask: (id: number | string) => void;
+  onDeleteTask: (id: number | string) => void;
 }
 
 const PRIORITY_LABELS: Record<Priority, string> = {
@@ -11,8 +13,13 @@ const PRIORITY_LABELS: Record<Priority, string> = {
   high: "Високий",
 };
 
-export function TodoItem({ task }: TodoItemProps) {
-  const isOverdue = Boolean(task.isOverdue && !task.completed);
+// Обчислюємо поточну дату на рівні модуля для чистоти рендеру (react/purity)
+const TODAY_STRING = new Date().toISOString().slice(0, 10);
+
+export function TodoItem({ task, onToggleTask, onDeleteTask }: TodoItemProps) {
+  const isOverdue = Boolean(
+    !task.completed && (task.isOverdue || (task.date && task.date < TODAY_STRING))
+  );
 
   const itemClasses = [
     "todo-item",
@@ -27,12 +34,16 @@ export function TodoItem({ task }: TodoItemProps) {
     <li className={itemClasses}>
       <label
         className="todo-item__checkbox-label"
-        title={task.completed ? "Виконано" : "Позначити як виконане"}
+        title={task.completed ? "Позначити як невиконане" : "Позначити як виконане"}
       >
         <input
           type="checkbox"
           className="todo-item__checkbox"
-          defaultChecked={task.completed}
+          checked={task.completed}
+          aria-label={`Позначити "${task.text}" як ${
+            task.completed ? "невиконане" : "виконане"
+          }`}
+          onChange={() => onToggleTask(task.id)}
         />
       </label>
 
@@ -63,10 +74,11 @@ export function TodoItem({ task }: TodoItemProps) {
         type="button"
         className="todo-item__delete-btn"
         title="Видалити завдання"
+        aria-label={`Видалити завдання "${task.text}"`}
+        onClick={() => onDeleteTask(task.id)}
       >
         🗑️
       </button>
     </li>
   );
 }
-

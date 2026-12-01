@@ -1,31 +1,63 @@
 // src/components/Counter.tsx
+import type { FilterStatus } from "../types";
 
 interface CounterProps {
   total: number;
   completed: number;
+  currentFilter: FilterStatus;
+  onFilterChange: (filter: FilterStatus) => void;
 }
 
-export function Counter({ total, completed }: CounterProps) {
+export function Counter({
+  total,
+  completed,
+  currentFilter,
+  onFilterChange,
+}: CounterProps) {
   const active = Math.max(0, total - completed);
   const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   return (
-    <section className="counter" aria-label="Статистика завдань">
+    <section className="counter" aria-label="Статистика завдань та фільтри">
       <div className="counter__grid">
-        <div className="counter__card counter__card--total">
+        <button
+          type="button"
+          className={`counter__card counter__card--total ${
+            currentFilter === "all" ? "counter__card--selected" : ""
+          }`}
+          aria-pressed={currentFilter === "all"}
+          onClick={() => onFilterChange("all")}
+          title="Показати всі завдання"
+        >
           <span className="counter__label">Всього</span>
           <span className="counter__value">{total}</span>
-        </div>
+        </button>
 
-        <div className="counter__card counter__card--active">
+        <button
+          type="button"
+          className={`counter__card counter__card--active ${
+            currentFilter === "active" ? "counter__card--selected" : ""
+          }`}
+          aria-pressed={currentFilter === "active"}
+          onClick={() => onFilterChange("active")}
+          title="Показати тільки активні"
+        >
           <span className="counter__label">В процесі</span>
           <span className="counter__value">{active}</span>
-        </div>
+        </button>
 
-        <div className="counter__card counter__card--completed">
+        <button
+          type="button"
+          className={`counter__card counter__card--completed ${
+            currentFilter === "completed" ? "counter__card--selected" : ""
+          }`}
+          aria-pressed={currentFilter === "completed"}
+          onClick={() => onFilterChange("completed")}
+          title="Показати тільки виконані"
+        >
           <span className="counter__label">Виконано</span>
           <span className="counter__value">{completed}</span>
-        </div>
+        </button>
       </div>
 
       <div className="counter__progress">
