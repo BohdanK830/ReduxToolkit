@@ -1,10 +1,9 @@
-// src/components/TodoItem.tsx
+import { useAppDispatch } from "../store/hooks";
+import { deleteTask, toggleTask } from "../store/slices/tasksSlice";
 import type { Task, Priority } from "../types";
 
 interface TodoItemProps {
   task: Task;
-  onToggleTask: (id: number | string) => void;
-  onDeleteTask: (id: number | string) => void;
 }
 
 const PRIORITY_LABELS: Record<Priority, string> = {
@@ -13,10 +12,11 @@ const PRIORITY_LABELS: Record<Priority, string> = {
   high: "Високий",
 };
 
-// Обчислюємо поточну дату на рівні модуля для чистоти рендеру (react/purity)
 const TODAY_STRING = new Date().toISOString().slice(0, 10);
 
-export function TodoItem({ task, onToggleTask, onDeleteTask }: TodoItemProps) {
+export function TodoItem({ task }: TodoItemProps) {
+  const dispatch = useAppDispatch();
+
   const isOverdue = Boolean(
     !task.completed && (task.isOverdue || (task.date && task.date < TODAY_STRING))
   );
@@ -43,7 +43,7 @@ export function TodoItem({ task, onToggleTask, onDeleteTask }: TodoItemProps) {
           aria-label={`Позначити "${task.text}" як ${
             task.completed ? "невиконане" : "виконане"
           }`}
-          onChange={() => onToggleTask(task.id)}
+          onChange={() => dispatch(toggleTask(task.id))}
         />
       </label>
 
@@ -75,7 +75,7 @@ export function TodoItem({ task, onToggleTask, onDeleteTask }: TodoItemProps) {
         className="todo-item__delete-btn"
         title="Видалити завдання"
         aria-label={`Видалити завдання "${task.text}"`}
-        onClick={() => onDeleteTask(task.id)}
+        onClick={() => dispatch(deleteTask(task.id))}
       >
         🗑️
       </button>

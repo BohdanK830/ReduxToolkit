@@ -1,59 +1,43 @@
-// src/components/TaskForm.tsx
 import { useState, useRef, useEffect, type FormEvent } from "react";
+import { useAppDispatch } from "../store/hooks";
+import { addTask } from "../store/slices/tasksSlice";
 import type { Priority } from "../types";
-import { useDispatch } from "react-redux";
-import{ increment } from "../store/slices/counterSlice";
 
-interface TaskFormProps {
-  onAddTask: (task: { text: string; priority: Priority; date: string }) => void;
-}
+export function TaskForm() {
+  const dispatch = useAppDispatch();
 
-export function TaskForm({ onAddTask }: TaskFormProps) {
-
-
-  const dispatch = useDispatch()
-
-  // 1. Локальний стан для кожного контрольованого поля форми
   const [text, setText] = useState<string>("");
   const [priority, setPriority] = useState<Priority>("normal");
   const [date, setDate] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
 
-  // 2. Реф для автофокусу на полі введення
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // 3. Автофокус при першому монтуванні форми
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  // 4. Обробник відправки форми
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
 
-    // Валідація довжини
     if (text.trim().length < 3) {
       setError("Текст завдання має містити щонайменше 3 символи!");
       inputRef.current?.focus();
       return;
     }
 
-    // Передаємо дані в App через колбек
-    onAddTask({
-      text: text.trim(),
-      priority,
-      date,
-    });
+    dispatch(
+      addTask({
+        text: text.trim(),
+        priority,
+        date,
+      })
+    );
 
-    dispatch(increment())
-
-    // Очищаємо форму після додавання
     setText("");
     setPriority("normal");
     setDate("");
     setError(null);
-
-    // Повертаємо курсор користувача в інпут для швидкого додавання наступної задачі
     inputRef.current?.focus();
   };
 

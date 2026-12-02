@@ -1,19 +1,17 @@
-// src/components/TaskStats.tsx
-import type { FilterStatus } from "../types";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import {
+  selectAllTasks,
+  selectTasksFilter,
+  setFilter,
+} from "../store/slices/tasksSlice";
 
-interface TaskStatsProps {
-  total: number;
-  completed: number;
-  currentFilter: FilterStatus;
-  onFilterChange: (filter: FilterStatus) => void;
-}
+export function TaskStats() {
+  const tasks = useAppSelector(selectAllTasks);
+  const currentFilter = useAppSelector(selectTasksFilter);
+  const dispatch = useAppDispatch();
 
-export function TaskStats({
-  total,
-  completed,
-  currentFilter,
-  onFilterChange,
-}: TaskStatsProps) {
+  const total = tasks.length;
+  const completed = tasks.filter((task) => task.completed).length;
   const active = Math.max(0, total - completed);
   const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
 
@@ -26,7 +24,7 @@ export function TaskStats({
             currentFilter === "all" ? "counter__card--selected" : ""
           }`}
           aria-pressed={currentFilter === "all"}
-          onClick={() => onFilterChange("all")}
+          onClick={() => dispatch(setFilter("all"))}
           title="Показати всі завдання"
         >
           <span className="counter__label">Всього</span>
@@ -39,7 +37,7 @@ export function TaskStats({
             currentFilter === "active" ? "counter__card--selected" : ""
           }`}
           aria-pressed={currentFilter === "active"}
-          onClick={() => onFilterChange("active")}
+          onClick={() => dispatch(setFilter("active"))}
           title="Показати тільки активні"
         >
           <span className="counter__label">В процесі</span>
@@ -52,7 +50,7 @@ export function TaskStats({
             currentFilter === "completed" ? "counter__card--selected" : ""
           }`}
           aria-pressed={currentFilter === "completed"}
-          onClick={() => onFilterChange("completed")}
+          onClick={() => dispatch(setFilter("completed"))}
           title="Показати тільки виконані"
         >
           <span className="counter__label">Виконано</span>

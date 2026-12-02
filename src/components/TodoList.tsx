@@ -1,13 +1,10 @@
-// src/components/TodoList.tsx
-import type { FilterStatus, Task } from "../types";
+import { useAppSelector } from "../store/hooks";
+import {
+  selectFilteredTasks,
+  selectTasksFilter,
+} from "../store/slices/tasksSlice";
+import type { FilterStatus } from "../types";
 import { TodoItem } from "./TodoItem";
-
-interface TodoListProps {
-  tasks: Task[];
-  currentFilter: FilterStatus;
-  onToggleTask: (id: number | string) => void;
-  onDeleteTask: (id: number | string) => void;
-}
 
 const EMPTY_MESSAGES: Record<
   FilterStatus,
@@ -30,12 +27,10 @@ const EMPTY_MESSAGES: Record<
   },
 };
 
-export function TodoList({
-  tasks,
-  currentFilter,
-  onToggleTask,
-  onDeleteTask,
-}: TodoListProps) {
+export function TodoList() {
+  const tasks = useAppSelector(selectFilteredTasks);
+  const currentFilter = useAppSelector(selectTasksFilter);
+
   if (tasks.length === 0) {
     const emptyState = EMPTY_MESSAGES[currentFilter];
 
@@ -51,12 +46,7 @@ export function TodoList({
   return (
     <ul className="todo-list">
       {tasks.map((task) => (
-        <TodoItem
-          key={task.id}
-          task={task}
-          onToggleTask={onToggleTask}
-          onDeleteTask={onDeleteTask}
-        />
+        <TodoItem key={task.id} task={task} />
       ))}
     </ul>
   );
